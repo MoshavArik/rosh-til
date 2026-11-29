@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הזמנה לקבוצה · ראש טיל</title>
+  <meta name="description" content="הוזמנת לקבוצה בראש טיל, משחק האסוציאציות היומי.">
+  <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="icon.png" alt=""><div><div class="tag">JOIN</div><h1>הזמנה לקבוצה</h1></div></a>
+  </header>
+
+  <div class="panel">
+    <p>הוזמנת לטוס עם חברים בראש טיל. כולם מקבלים את אותן מילים, והטבלה של הקבוצה מתעדכנת אחרי כל משימה.</p>
+    <p class="muted" id="codeLabel">קוד ההצטרפות:</p>
+    <div class="code" id="code">------</div>
+    <a class="button" id="open" href="#">פתיחה באפליקציה</a>
+    <p class="muted">אם האפליקציה לא נפתחה: פותחים את ראש טיל ← דירוג ← הקבוצות שלי ← "יש לך קוד?", ומקלידים את הקוד.</p>
+  </div>
+
+  <p class="muted">עוד אין לך את האפליקציה? היא בבדיקות לפני השקה ותגיע בקרוב ל-App Store ול-Google Play.</p>
+
+  <footer>
+    <a href="./">ראש טיל</a>
+    <a href="privacy.html">מדיניות פרטיות</a>
+    <a href="mailto:team.roshtil@gmail.com">יצירת קשר</a>
+  </footer>
+</main>
+<script>
+  // join.html?c=ABC123 -> shows the code and opens the app on its join screen (hamraa://join/ABC123)
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  var open = document.getElementById('open');
+  if (code.length === 6) {
+    document.getElementById('code').textContent = code;
+    open.href = 'hamraa://join/' + code;
+  } else {
+    document.getElementById('codeLabel').textContent = 'הקישור חסר קוד. בקשו מהחבר לשלוח אותו שוב.';
+    document.getElementById('code').style.display = 'none';
+    open.style.display = 'none';
+  }
+</script>
+</body>
+</html>
